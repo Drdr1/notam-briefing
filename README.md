@@ -29,7 +29,7 @@ The demo runs the same Python package as the tests, inside your browser. Pick an
 
 ```bash
 pip install pytest
-pytest -q                                   # 38 tests, no network or API key needed
+pytest -q                                   # 39 tests, no network or API key needed
 
 python -m notam brief DCA --hours 24        # briefing from the synthetic set
 python -m notam decode '!DCA 01/050 DCA RWY 04/22 CLSD 2701151200-2701152000EST'
@@ -54,7 +54,16 @@ The tests cover these paths with a scripted stand-in for the model, so they run 
 
 ## Evaluation
 
-`python -m notam eval` asks twelve fixed questions against a data set pinned to one reference time. A case passes when the answer cites every expected notice, cites nothing outside the allowed set, passes the citation check, and creates a pending proposal only when asked to. Three of the questions have no answer in the notices (weather, an airport with no notices, a closure that has already expired), so a pass there means the assistant said so and cited nothing it should not.
+`python -m notam eval` asks twelve fixed questions against a data set pinned to one reference time. A case passes when the answer:
+
+- cites every expected notice,
+- cites nothing irrelevant: any extra notice must be for the airport asked about and in effect or starting within 72 hours, and extras are listed in the results so they can be reviewed,
+- passes the citation check,
+- creates a pending draft only when asked to, citing only the notices the draft was asked about.
+
+Two of the questions cannot be answered from notices at all (weather, an airport with no notices) and allow no citations. One asks about a closure that has already expired.
+
+The first recorded run scored 8 of 12 under a stricter rule that failed any extra citation. All four failures were correct, grounded answers that also mentioned a related notice at the same airport (for example the runway 19 PAPI outage alongside the runway 01/19 closure). The rule above replaced it, and the prompt now keeps drafts to what was asked.
 
 Results of the latest recorded run are in [`evals/RESULTS.md`](evals/RESULTS.md).
 

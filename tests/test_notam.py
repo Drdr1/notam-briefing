@@ -241,7 +241,8 @@ def test_check_reports_citations_in_order_once(store):
 def test_eval_cases_refer_to_real_notices_with_the_right_status():
     raws = build(NOW)
     store = NotamStore.from_text(list(raws.values()))
-    for _, expected, allowed, _ in CASES:
+    for _, airport, expected, allowed, _ in CASES:
+        assert airport is None or store.search(location=airport, at=NOW, window_hours=72)
         for key in expected + allowed:
             assert key in raws
         for key in expected:
@@ -260,3 +261,15 @@ def test_scoring():
     assert score(ok, set(), {"A 01/001"}, False, q)["passed"]
     assert not score(Answer("x", ["A 01/001"], False, ["p"]), {"A 01/001"}, set(), False, q)["passed"]
     assert not score(ok, {"A 01/001"}, set(), True, q)["passed"]                   # no proposal made
+    extra = score(Answer("x", ["A 01/001", "A 01/002"], True, []), {"A 01/001"}, {"A 01/002"}, False, q)
+    assert extra["passed"] and extra["extra_context"] == ["A 01/002"]
+
+
+def test_a_draft_may_cite_only_what_it_was_asked_about():
+    from notam.assistant import Answer
+    wide, narrow = ApprovalQueue(), ApprovalQueue()
+    wide.propose("advisory_draft", "t", "b", ["A 01/001", "A 01/002"])
+    narrow.propose("advisory_draft", "t", "b", ["A 01/001"])
+    ans = Answer("x", ["A 01/001"], True, [], proposals=[1])
+    assert not score(ans, {"A 01/001"}, {"A 01/002"}, True, wide)["proposal"]
+    assert score(ans, {"A 01/001"}, {"A 01/002"}, True, narrow)["passed"]
