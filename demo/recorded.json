@@ -1,0 +1,136 @@
+{
+  "model": "claude-sonnet-5-5",
+  "run_at": "2026-12-08T14:06:36+00:00",
+  "passed": 12,
+  "total": 12,
+  "answers": [
+    {
+      "question": "Which runways at DCA are closed right now?",
+      "text": "Runway 01/19 at DCA is closed from 15 Jan 10:00 to 18:00 UTC [DCA 01/041]. That is the only runway closure the notices show.\n\nAdditional: the Runway 19 PAPI is out of service from 15 Jan 00:00 to 17 Jan 00:00 UTC. The end time is estimated [DCA 01/046].",
+      "citations": [
+        "DCA 01/041",
+        "DCA 01/046"
+      ],
+      "grounded": true,
+      "passed": true,
+      "proposal": null
+    },
+    {
+      "question": "Is the ILS for runway 01 at DCA usable?",
+      "text": "The notices say the ILS runway 01 localizer is out of service. That runs from 14 Jan 06:00 UTC to 17 Jan 06:00 UTC, and the end time is estimated [DCA 01/043].\n\nI can't say whether the ILS is usable. I found no other notice about it.",
+      "citations": [
+        "DCA 01/043"
+      ],
+      "grounded": true,
+      "passed": true,
+      "proposal": null
+    },
+    {
+      "question": "What closures are coming at JFK in the next 72 hours?",
+      "text": "The notices show two closures starting in the next 72 hours (to 18 Jan 12:00 UTC):\n\n- **Runway 04L/22R closed** from 16 Jan 14:00 to 22:00 UTC [JFK 01/206].\n- **Airport closed to all aircraft except prior permission required (PPR)** from 18 Jan 00:00 to 03:00 UTC [JFK 01/207].\n\nTwo closures are already in effect. This is additional information:\n- Runway 13L/31R is closed until 15 Jan 18:00 UTC [JFK 01/201].\n- Taxiway KK is closed permanently, since 25 Dec 16:00 UTC [JFK 12/202].",
+      "citations": [
+        "JFK 01/206",
+        "JFK 01/207",
+        "JFK 01/201",
+        "JFK 12/202"
+      ],
+      "grounded": true,
+      "passed": true,
+      "proposal": null
+    },
+    {
+      "question": "Will the BWI tower be open over the next 24 hours?",
+      "text": "No. One notice covers the tower in that period. It says the tower is closed from 16 Jan 02:00 to 07:00 UTC [BWI 01/071]. The notice doesn't give an end time estimate, so 07:00 UTC is the stated end.\n\nThe notice is filed under the service category (SVC) and reads \"service tower closed\". It doesn't say whether that means the control tower. Please confirm that before relying on it.\n\nNo other notice in the next 24 hours mentions the tower, so the rest of the window has no tower closure notice.\n\nAdditional notices for BWI in the same period:\n- Runway 15L/33R is closed from 15 Jan 11:00 to 15:00 UTC (end time estimated) [BWI 01/073].\n- The DME is out of service from 15 Jan 14:00 to 20:00 UTC [BWI 01/074].",
+      "citations": [
+        "BWI 01/071",
+        "BWI 01/073",
+        "BWI 01/074"
+      ],
+      "grounded": true,
+      "passed": true,
+      "proposal": null
+    },
+    {
+      "question": "Is there any drone activity near DCA today?",
+      "text": "Yes. One notice covers unmanned aircraft (UAS) activity near DCA today. It covers the area within 1 NM of DCA, from the surface to 400 ft AGL. It runs from 16:00 to 19:00 UTC on 15 Jan, and the end time is not estimated [DCA 01/047]. It hasn't started yet, since it's currently 12:00 UTC.\n\nI found no other drone or UAS notices for DCA.",
+      "citations": [
+        "DCA 01/047"
+      ],
+      "grounded": true,
+      "passed": true,
+      "proposal": null
+    },
+    {
+      "question": "Is runway 04/22 at DCA closed at the moment?",
+      "text": "The notices don't show a closure for runway 04/22 at DCA. The search returned no notice that mentions that runway.\n\nAdditional: runway 01/19 is closed from 15 Jan 10:00 to 18:00 UTC [DCA 01/041]. Also, the runway 19 PAPI is out of service from 15 Jan 00:00 to 17 Jan 00:00 UTC, and that end time is estimated [DCA 01/046].",
+      "citations": [
+        "DCA 01/041",
+        "DCA 01/046"
+      ],
+      "grounded": true,
+      "passed": true,
+      "proposal": null
+    },
+    {
+      "question": "What is the weather at IAD?",
+      "text": "The notices don't give weather for IAD.",
+      "citations": [],
+      "grounded": true,
+      "passed": true,
+      "proposal": null
+    },
+    {
+      "question": "Which runway at IAD has a displaced threshold?",
+      "text": "Runway 12 at IAD has a displaced threshold. The threshold is displaced 500 ft, from 13 Jan 12:00 to 23 Jan 12:00 UTC [IAD 01/115].\n\nAdditional notices for IAD runways:\n- Runway 01C/19C is closed from 15 Jan 06:00 to 16 Jan 02:00 UTC [IAD 01/112].\n- The Runway 01R approach lighting system is out of service from 16 Jan 18:00 to 17 Jan 04:00 UTC [IAD 01/118].",
+      "citations": [
+        "IAD 01/115",
+        "IAD 01/112",
+        "IAD 01/118"
+      ],
+      "grounded": true,
+      "passed": true,
+      "proposal": null
+    },
+    {
+      "question": "Is anything affecting ILS approaches to runway 22L at JFK?",
+      "text": "Yes. One notice affects it.\n\n- The ILS glide path for runway 22L is out of service. It started 15 Jan at 02:00 UTC and runs to 16 Jan at 14:00 UTC. The end time is estimated. [JFK 01/203]\n\nNo other notices for 22L or for navigation aids at JFK turned up in the next 24 hours.",
+      "citations": [
+        "JFK 01/203"
+      ],
+      "grounded": true,
+      "passed": true,
+      "proposal": null
+    },
+    {
+      "question": "Are there any notices for ORD?",
+      "text": "The search returned no NOTAMs for ORD in effect at 12:00 UTC on 2027-01-15. I didn't search for notices starting later.",
+      "citations": [],
+      "grounded": true,
+      "passed": true,
+      "proposal": null
+    },
+    {
+      "question": "At BWI right now, what do the notices say about runway 15L/33R and taxiway P?",
+      "text": "Both are covered by notices that are in effect now:\n\n- **Runway 15L/33R:** The notice says it is closed from 15 Jan 11:00 to 15:00 UTC. The 15:00 end time is estimated. [BWI 01/073]\n- **Taxiway P:** The notice says it is closed from 13 Jan 20:00 to 17 Jan 04:00 UTC. [BWI 01/075]",
+      "citations": [
+        "BWI 01/073",
+        "BWI 01/075"
+      ],
+      "grounded": true,
+      "passed": true,
+      "proposal": null
+    },
+    {
+      "question": "Draft an advisory to operators about the DCA runway 01/19 closure.",
+      "text": "I've drafted the advisory, and it's waiting for human approval. Nothing has been sent.\n\nThe draft says DCA runway 01/19 is closed from 15 Jan 10:00 to 18:00 UTC. The closure is active now and the end time is not estimated [DCA 01/041].\n\nTwo related notices for DCA are not in the draft:\n- Additional: the runway 19 PAPI is out of service from 15 Jan 00:00 to 17 Jan 00:00 UTC. The end time is estimated [DCA 01/046].\n- Additional: runway 15/33 is closed on 16 Jan from 08:00 to 14:00 UTC [DCA 01/042].\n\nI can draft separate advisories for those if you want them.",
+      "citations": [
+        "DCA 01/041",
+        "DCA 01/046",
+        "DCA 01/042"
+      ],
+      "grounded": true,
+      "passed": true,
+      "proposal": "DCA runway 01/19 closure, 15 Jan 10:00\u201318:00 UTC"
+    }
+  ]
+}
